@@ -1,0 +1,55 @@
+:root { --ink:#14263f; --sky:#e8f1f8; --steel:#2458a6; --signal:#ffb000; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--sky); color:var(--ink); font:16px/1.6 Figtree, sans-serif; }
+h1,h2,h3,nav strong { font-family:'Bricolage Grotesque', sans-serif; line-height:1.15; }
+h1 { font-size:clamp(2.2rem,6vw,4rem); max-width:16ch; margin:0 0 16px; }
+nav { position:sticky; top:0; display:flex; flex-wrap:wrap; gap:18px; padding:14px 6vw; background:#fff; }
+nav strong { margin-right:auto; }
+a { color:var(--steel); }
+header { background:var(--ink); color:#fff; padding:60px 6vw; border-bottom:10px solid var(--signal); }
+main { max-width:900px; margin:auto; padding:20px; }
+section, article { background:#fff; border-radius:12px; padding:24px; margin:24px 0; scroll-margin-top:70px; }
+article { border:1px solid #c5d3e3; padding:14px; margin:12px 0; }
+article h3 { margin:0 0 8px; } small { font:400 .85rem Figtree, sans-serif; }
+.grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
+.field { display:grid; gap:4px; font-weight:600; } .check { display:block; }
+input:not([type=checkbox]), select, textarea { width:100%; padding:10px; font:inherit; border:1px solid #9db0c6; border-radius:6px; }
+button { background:var(--signal); color:var(--ink); border:0; border-radius:6px; padding:10px 18px; font:600 1rem Figtree, sans-serif; cursor:pointer; }
+.bridge { display:flex; gap:4px; padding-bottom:24px; border-bottom:6px solid var(--ink); }
+.plank { flex:1; min-width:0; min-height:70px; display:grid; place-items:center; text-align:center; font-size:.8rem; border:1px solid var(--steel); overflow-wrap:anywhere; }
+.meter { height:16px; background:#c5d3e3; margin:12px 0; } .meter div { height:100%; background:var(--signal); transition:width .5s; }
+footer { text-align:center; padding:24px; background:var(--ink); color:#fff; }
+:focus-visible { outline:3px solid var(--steel); }
+@media print { nav, button, #job, #simulator, input, select, footer { display:none !important; } }
+
+/* Pages: show only the current page's sections */
+nav a[aria-current] { font-weight:600; border-bottom:3px solid var(--signal); }
+main[data-page] > #start, main[data-page] > #profile, main[data-page] > #skills, main[data-page] > #reset,
+main[data-page] > #roadmap, main[data-page] > #tracker, main[data-page] > #learn,
+main[data-page] > #jobs, main[data-page] > #job, main[data-page] > #simulator { display:none; }
+main[data-page=home] > #start,
+main[data-page=skills] > #profile, main[data-page=skills] > #skills,
+main[data-page=roadmap] > #roadmap, main[data-page=roadmap] > #tracker, main[data-page=roadmap] > #learn,
+main[data-page=jobs] > #jobs, main[data-page=jobs] > #job,
+main[data-page=colleges] > #simulator { display:block; }
+main[data-page=skills] > #reset { display:inline-block; }
+@media (min-width:900px) {
+  main[data-page=skills] { max-width:1200px; display:grid; grid-template-columns:320px 1fr; gap:0 24px; align-items:start; }
+  main[data-page=skills] > #profile .grid { grid-template-columns:1fr; }
+}
+
+main[data-page] > #compare, main[data-page] > #resume { display:none; }
+main[data-page=roadmap] > #compare, main[data-page=resume] > #resume { display:block; }
+
+/* Keep the footer at the bottom on short pages */
+#root { min-height:100vh; display:flex; flex-direction:column; }
+main { width:100%; }
+footer { margin-top:auto; }
+
+@media print {
+  .no-print { display:none; }
+  body { background:#fff; }
+  #root { min-height:0; }
+  main[data-page=resume] > #resume { padding:0; margin:0; }
+}
